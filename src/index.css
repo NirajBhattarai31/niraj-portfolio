@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #0d1117;
+  --color-panel: #141a23;
+  --color-line: #243040;
+  --color-body: #c3ccd8;
+  --color-strong: #f0f4f8;
+  --color-mute: #8693a4;
+  --color-accent: #79b8ff;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-ink); color: var(--color-body); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: .375rem; padding: .625rem 1.125rem; font-size: .9rem; font-weight: 500; transition: background-color .2s, border-color .2s; }
+.btn-primary { background: var(--color-accent); color: var(--color-ink); }
+.btn-primary:hover { background: #a5d0ff; }
+.btn-ghost { border: 1px solid var(--color-line); color: var(--color-strong); }
+.btn-ghost:hover { border-color: var(--color-mute); }
+
+/* The one animated moment: hero content settles in on load. */
+@keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.settle { animation: settle .7s ease both; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .settle { animation: none; } }
